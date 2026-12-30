@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SewByCecília · hamarosan</title>
+<title>Cecília táskák · hamarosan</title>
 <meta name="description" content="Készül Cecília kézzel varrt táskáinak weboldala. Addig az Instagramon és e-mailben érsz el.">
-<meta property="og:title" content="SewByCecília · hamarosan">
+<meta property="og:title" content="Cecília táskák · hamarosan">
 <meta property="og:description" content="Készül a weboldal. Addig az Instagramon és e-mailben érsz el.">
 <meta property="og:image" content="https://sewbycecilia.hu/img/tel-2627.jpg">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -13,6 +13,21 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#E9DFD3">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script>
+/* Szilveszteri mód: dec. 30. 00:00-tól jan. 3. 00:00-ig (magyar idő szerint) magától bekapcsol.
+   Kipróbálás bármikor: ?szilveszter (éjfél előtti nézet) vagy ?ujev (éjfél utáni nézet). Kikapcsolás: ?normal */
+(function () {
+  var q = location.search, now = Date.now(), d = new Date(now);
+  var y = d.getUTCMonth() === 0 ? d.getUTCFullYear() - 1 : d.getUTCFullYear();
+  var start = Date.UTC(y, 11, 29, 23), midnight = Date.UTC(y, 11, 31, 23), end = Date.UTC(y + 1, 0, 2, 23);
+  var on = (now >= start && now < end) || /szilveszter|ujev/.test(q);
+  if (/normal/.test(q)) on = false;
+  if (!on) return;
+  window.UNNEP = { midnight: /ujev/.test(q) ? now - 1000 : (/szilveszter/.test(q) && now >= midnight ? now + 3 * 3600e3 : midnight), year: y + 1 };
+  document.documentElement.classList.add('unnep');
+  document.querySelector('meta[name="theme-color"]').content = '#3A210E';
+})();
+</script>
 <style>
 /* Ideiglenes „készül az oldal” lap. A teljes oldal az elonezet.html-ben van. */
 :root { --ivory:#F8F4EF; --bezs:#E9DFD3; --dio:#492A13; --halk:#6E5240; --vonal:#C9B5A1; --teve:#8F7762;
@@ -27,7 +42,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 @media (min-width: 700px) { .wrap { padding-inline: 48px; } }
 header { background: var(--bezs); border-bottom: 1px solid var(--vonal); }
 header .wrap { padding-block: 1.25rem; }
-.logo { display: block; width: 136px; height: auto; }
+.logo { display: block; color: #000; width: 136px; height: auto; }
 main .wrap { display: grid; gap: 2.5rem; align-items: center; padding-block: clamp(2.5rem, 7vw, 5.5rem); }
 main .wrap > * { min-width: 0; }
 @media (min-width: 820px) { main .wrap { grid-template-columns: 6fr 5fr; gap: 5rem; } }
@@ -50,6 +65,46 @@ figure { margin: 0; display: grid; gap: .75rem; justify-items: center; }
 .cat img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
 figcaption { font: italic 400 1.05rem/1.4 var(--display); color: var(--halk); text-align: center; }
 footer { font-size: .85rem; color: var(--halk); }
+
+/* ===== Szilveszteri mód ===== */
+html:not(.unnep) .unnep-only, .unnep .normal-only { display: none !important; }
+.unnep { background: #24140A; }
+.unnep header, .unnep main, .unnep footer { position: relative; z-index: 1; }
+.unnep header { background: transparent; border-bottom-color: transparent; }
+.unnep .logo { fill: #F8F4EF; color: #F8F4EF; }
+.unnep footer { color: #DCCFC1; }
+.unnep footer .wrap { border-top-color: #7A5F4B; }
+.unnep body { position: relative; overflow-x: clip; color: var(--ivory);
+  background: radial-gradient(120% 90% at 70% 0%, #5A3519 0%, #3A210E 45%, #24140A 100%); }
+.unnep #tuzijatek { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+.unnep .copy { position: relative; }
+.unnep .copy::before { content: ""; position: absolute; inset: -2rem -3rem; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(36,20,10,.72), rgba(36,20,10,.5) 65%, transparent); }
+.unnep main .tag { background: #24140A; color: #F3D28B; outline-color: #B8925E; }
+.unnep main .muted { color: #DCCFC1; }
+.unnep .contact { border-top-color: #7A5F4B; }
+.unnep .social a { border-color: #F8F4EF; }
+.unnep .social a:hover { background: #F8F4EF; color: #492A13; }
+.unnep figcaption { color: #DCCFC1; }
+.unnep .cat::before { background: #5A3519; }
+.unnep .cat::after { border-color: #B8925E; }
+.unnep h1 em { color: #F3D28B; }
+.ujev-sor { display: grid; gap: .35rem; padding: 1.1rem 1.3rem; outline: 1px dashed #B8925E; outline-offset: -6px; background: rgba(36,20,10,.55); }
+.ujev-sor strong { font: 500 clamp(1.5rem, 3.2vw, 2.1rem)/1.15 var(--display); font-variation-settings: "opsz" 24; color: #F3D28B; }
+.ujev-sor span { font-size: .95rem; color: #DCCFC1; }
+.ujev-sor .ora { display: flex; gap: clamp(.9rem, 4vw, 1.6rem); padding-block: .35rem .5rem; }
+.ujev-sor .ora[hidden], .ujev-sor .ora > span[hidden] { display: none; }
+.ujev-sor .ora > span { display: grid; justify-items: center; min-width: 2.6rem; }
+.ujev-sor .ora b { font: 600 clamp(1.9rem, 5vw, 2.5rem)/1.1 var(--body); font-variant-numeric: tabular-nums; color: #F8F4EF; }
+.ujev-sor .ora i { font: 500 .78rem/1.3 var(--body); color: #DCCFC1; }
+.ujev-sor .ora.veg b { font-size: clamp(3.6rem, 12vw, 5.5rem); color: #F3D28B; }
+/* mozgás nélkül: álló csillagok a tűzijáték helyett */
+@media (prefers-reduced-motion: reduce) {
+  .unnep body { background:
+    radial-gradient(2px 2px at 12% 18%, #F3D28B 50%, transparent 51%), radial-gradient(1.5px 1.5px at 34% 9%, #F8F4EF 50%, transparent 51%),
+    radial-gradient(2px 2px at 58% 22%, #F3D28B 50%, transparent 51%), radial-gradient(1.5px 1.5px at 81% 12%, #F8F4EF 50%, transparent 51%),
+    radial-gradient(2px 2px at 90% 40%, #D08A55 50%, transparent 51%), radial-gradient(1.5px 1.5px at 6% 62%, #F8F4EF 50%, transparent 51%),
+    radial-gradient(120% 90% at 70% 0%, #5A3519 0%, #3A210E 45%, #24140A 100%); }
+}
 footer .wrap { padding-block: 1.5rem; border-top: 1px solid var(--vonal); }
 </style>
 </head>
@@ -75,7 +130,7 @@ footer .wrap { padding-block: 1.5rem; border-top: 1px solid var(--vonal); }
             <path d="M839.843,2976.2C840.882,2973.89 842.713,2970.162 842.942,2969.696C866.759,2921.215 922.508,2864.848 957.787,2856.194C970.516,2853.071 988.072,2854.563 988.785,2865.142C990.063,2884.08 939.348,2938.184 860.587,2980.52C842.822,2990.069 849.23,2991.395 838.126,3002.55L666.485,3174.874C665.589,3175.755 661.5,3179.772 652.854,3185.402C652.685,3185.512 645.589,3189.828 644.957,3190.212C642.569,3191.665 641.393,3190.852 637.512,3191.548C637.465,3190.424 634.567,3189.538 634.52,3188.414C634.438,3186.464 636.125,3184.571 637.139,3182.667C640.629,3176.112 644.602,3172.036 645.471,3171.143C649.67,3166.834 804.272,3011.702 818.088,2997.839C825.226,2990.677 832.008,2983.451 839.534,2976.359C839.537,2976.357 839.641,2976.303 839.843,2976.2ZM870.686,2958.454C890.419,2946.089 916.346,2927.936 938.727,2905.948C958.96,2886.07 967.892,2870.974 966.657,2864.709C949.48,2870.382 912.953,2898.859 883.558,2939.089C878.279,2946.313 874.039,2952.847 870.686,2958.454Z"/>
         </g>
         <g transform="matrix(0.96387,0,0,0.96387,-108.64233,-957.733504)">
-            <path d="M1632.03,3058.956C1631.352,3098.887 1583.143,3103.151 1563.446,3092.088C1531.279,3074.022 1534.942,3045.235 1550.435,3050.399C1552.244,3051.002 1554.247,3057.01 1554.456,3057.638C1557.526,3066.846 1568.893,3052.211 1572.153,3056.029C1589.027,3075.795 1526.29,3090.564 1500.563,3072.117" style="fill:none;stroke:black;stroke-width:3.33px;"/>
+            <path d="M1632.03,3058.956C1631.352,3098.887 1583.143,3103.151 1563.446,3092.088C1531.279,3074.022 1534.942,3045.235 1550.435,3050.399C1552.244,3051.002 1554.247,3057.01 1554.456,3057.638C1557.526,3066.846 1568.893,3052.211 1572.153,3056.029C1589.027,3075.795 1526.29,3090.564 1500.563,3072.117" style="fill:none;stroke:currentColor;stroke-width:3.33px;"/>
         </g>
         <g transform="matrix(3.400689,0.171304,-0.171304,3.400689,628.804112,-3276.523493)">
             <path d="M219.652,1595.293C216.041,1595.293 212.666,1594.515 209.527,1592.96C206.388,1591.404 203.652,1589.279 201.319,1586.585C198.986,1583.89 197.152,1580.71 195.819,1577.043C194.486,1573.376 193.819,1569.46 193.819,1565.293C193.819,1561.015 194.444,1557.043 195.694,1553.376C196.944,1549.71 198.68,1546.543 200.902,1543.876C203.125,1541.21 205.736,1539.112 208.736,1537.585C211.736,1536.057 215.013,1535.293 218.569,1535.293C220.487,1535.293 222.276,1535.426 223.894,1535.83C224.151,1535.894 224.404,1535.965 224.652,1536.043C226.761,1536.708 232.151,1538.179 233.249,1538.626C233.249,1538.626 228.588,1543.721 226.171,1541.249C223.755,1538.776 220.652,1536.96 217.652,1536.96C212.986,1536.96 209.375,1538.946 206.819,1542.918C204.263,1546.89 202.986,1552.515 202.986,1559.793C202.986,1564.237 203.513,1568.39 204.569,1572.251C205.625,1576.112 207.083,1579.46 208.944,1582.293C210.805,1585.126 212.986,1587.362 215.486,1589.001C217.986,1590.64 220.68,1591.46 223.569,1591.46C225.847,1591.46 227.944,1590.71 229.861,1589.21C231.777,1587.71 233.625,1585.376 235.402,1582.21L236.569,1583.043C234.569,1587.376 232.236,1590.501 229.569,1592.418C226.902,1594.335 223.597,1595.293 219.652,1595.293Z" style="fill-rule:nonzero;"/>
@@ -88,13 +143,16 @@ footer .wrap { padding-block: 1.5rem; border-top: 1px solid var(--vonal); }
   <symbol id="ic-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3h2.9c.2 2 1.5 3.5 3.8 3.8v2.9c-1.5 0-2.8-.5-3.8-1.2v6.7a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3a3 3 0 1 0 2.1 2.9V3z"/></symbol>
   <symbol id="ic-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M13.6 21v-8h2.8l.5-3.2h-3.3V7.8c0-.9.4-1.6 1.7-1.6H17V3.3c-.4-.1-1.4-.2-2.5-.2-2.6 0-4.3 1.5-4.3 4.3v2.4H7.4V13h2.8v8h3.4z"/></symbol>
 </svg>
+<canvas id="tuzijatek" class="unnep-only" aria-hidden="true"></canvas>
 <header><div class="wrap"><svg class="logo" viewBox="0 0 672 302" role="img" aria-label="Cecília"><use href="#cecilia-logo"></use></svg></div></header>
 <main>
   <div class="wrap">
     <div class="copy">
-      <span class="tag">Hamarosan</span>
+      <span class="tag normal-only">Hamarosan</span>
+      <span class="tag unnep-only" id="ujev-tag">Szilveszter</span>
       <h1>Az oldal <em>készül</em></h1>
-      <p class="lead">Épp az utolsó öltéseknél tartunk. Hamarosan itt böngészheted és rendelheted a kézzel varrt táskákat, a Mi készül? boxokat és az ajándékkártyákat.</p>
+      <p class="lead">Épp az utolsó öltéseknél tartunk. Hamarosan itt böngészheted és rendelheted a kézzel varrt táskákat, a Mi készül? boxokat és az ajándékkártyát.</p>
+      <p class="ujev-sor unnep-only" id="ujev-sor"><strong id="ujev-cim">Boldog új évet!</strong><span class="ora" id="ujev-ora" role="timer" hidden><span><b id="o-n"></b><i>nap</i></span><span><b id="o-o"></b><i>óra</i></span><span><b id="o-p"></b><i>perc</i></span><span><b id="o-m"></b><i>mp</i></span></span><span id="ujev-szoveg"></span></p>
       <div class="contact">
         <p class="muted">Addig is keress bátran:</p>
         <p><a href="mailto:sewbycecilia@gmail.com">sewbycecilia@gmail.com</a></p>
@@ -107,10 +165,130 @@ footer .wrap { padding-block: 1.5rem; border-top: 1px solid var(--vonal); }
     </div>
     <figure>
       <div class="cat"><picture><source srcset="img/macska.webp" type="image/webp"><img src="img/macska.png" width="760" height="1065" alt="Vörös cirmos macska ül, és egyenesen a kamerába néz."></picture></div>
-      <figcaption>Addig ő vigyáz a műhelyre.</figcaption>
+      <figcaption><span class="normal-only">Addig ő vigyáz a műhelyre.</span><span class="unnep-only">Ő a tűzijátékot inkább bentről nézi.</span></figcaption>
     </figure>
   </div>
 </main>
+<script>
+(function () {
+  if (!window.UNNEP) return;
+  /* Pontos idő: a szerver órájához igazítjuk a látogatóét. Ha nem sikerül, marad a készülék ideje. */
+  var elteres = 0;
+  function most() { return Date.now() + elteres; }
+  function szerverIdo() {
+    var t0 = Date.now();
+    return fetch('favicon.svg?ido=' + t0, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      var d = Date.parse(r.headers.get('date')); if (!r.ok || isNaN(d)) throw 0;
+      return { d: d, e: d + 500 - (t0 + Date.now()) / 2 };
+    });
+  }
+  function igazit() {
+    szerverIdo().then(function (a) {
+      /* második kérés: ha a szerver ideje nem halad, gyorsítótárból jött, nem használjuk */
+      return new Promise(function (ok) { setTimeout(ok, 2500); }).then(szerverIdo).then(function (b) {
+        if (b.d - a.d < 1000 || Math.abs(a.e - b.e) > 1500) return;
+        var e = (a.e + b.e) / 2; if (Math.abs(e) > 1000) { elteres = e; felirat(); }
+      });
+    }).catch(function () {});
+  }
+  var U = window.UNNEP, tag = document.getElementById('ujev-tag'),
+      cim = document.getElementById('ujev-cim'), szov = document.getElementById('ujev-szoveg');
+  var ora = document.getElementById('ujev-ora'), el = function (i) { return document.getElementById(i); };
+  function ket(n) { return (n < 10 ? '0' : '') + n; }
+  var idozito;
+  function felirat() {
+    clearTimeout(idozito);
+    var left = Math.ceil((U.midnight - most()) / 1000);
+    if (left > 0) {
+      var n = Math.floor(left / 86400), veg = left <= 10;
+      tag.textContent = 'Szilveszter';
+      cim.textContent = U.year + '-ig már csak';
+      el('o-n').textContent = n; el('o-o').textContent = ket(Math.floor(left / 3600) % 24);
+      el('o-p').textContent = ket(Math.floor(left / 60) % 60); el('o-m').textContent = veg ? left : ket(left % 60);
+      el('o-n').parentNode.hidden = n === 0;
+      el('o-o').parentNode.hidden = el('o-p').parentNode.hidden = veg;
+      ora.classList.toggle('veg', veg); ora.hidden = false;
+      szov.textContent = 'Boldog új évet kívánok! Az új évben itt találkozunk.';
+    } else {
+      ora.hidden = true;
+      tag.textContent = 'Boldog új évet!';
+      cim.textContent = 'Boldog ' + U.year + '-et!';
+      szov.textContent = 'Köszönöm, hogy velem voltatok az elmúlt évben. Hamarosan itt találkozunk!';
+    }
+    /* mindig a következő egész másodpercre időzít, így éjfélkor pontosan vált */
+    if (left > 0) idozito = setTimeout(felirat, ((U.midnight - most()) % 1000 + 1000) % 1000 + 5);
+  }
+  felirat();
+  if (!/szilveszter|ujev/.test(location.search)) {
+    igazit();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { felirat(); igazit(); } });
+  }
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.getElementById('tuzijatek'), ctx = cv.getContext('2d'), main = document.body;
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var COLORS = ['#FF3B4E', '#FFD23F', '#3DDC84', '#3FA7FF', '#B66DFF', '#FF6EC7', '#2EE6E6', '#FF8C2E', '#F8F4EF'];
+  var rockets = [], sparks = [], next = 0, running = true, last = 0, nyito = false, raf = 0;
+  function size() { W = main.clientWidth; H = main.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); new ResizeObserver(size).observe(main);
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function launch(x, ty) {
+    x = x == null ? rnd(W * .08, W * .92) : x;
+    var VH = Math.min(H, window.innerHeight || H);
+    ty = ty == null ? rnd(VH * .1, VH * .45) : ty;
+    var sy = H + 10, t = rnd(45, 65);
+    rockets.push({ x: x + rnd(-40, 40), y: sy, tx: x, ty: ty, vx: 0, vy: 0, t: 0, dur: t, c: COLORS[(Math.random() * COLORS.length) | 0] });
+  }
+  function burst(x, y, c) {
+    var n = W < 600 ? 70 : 110, shape = Math.random(), big = W < 600 ? .75 : 1;
+    var c2 = Math.random() < .5 ? c : COLORS[(Math.random() * COLORS.length) | 0];
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * Math.PI * 2 + rnd(-.05, .05), sp = (shape < .3 ? rnd(4.2, 4.8) : rnd(1.2, 5.4)) * big;
+      sparks.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rnd(70, 110), age: 0, c: i % 3 ? c : c2, s: rnd(1.1, 2.1), tw: Math.random() < .35 });
+    }
+  }
+  function frame(ts) {
+    if (!running) return;
+    var dt = Math.min((ts - last) / 16.7 || 1, 3); last = ts;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,' + (0.18 * dt) + ')'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    var since = most() - U.midnight, finale = since >= 0 && since < 60000;
+    if (finale && !nyito) { nyito = true; for (var q = 0; q < 7; q++) launch(W * (.08 + .14 * q)); }
+    if (ts > next) { launch(); if (finale) launch(); next = ts + (finale ? rnd(220, 450) : rnd(450, 1100)); }
+    for (var i = rockets.length - 1; i >= 0; i--) {
+      var r = rockets[i]; r.t += dt; var k = Math.min(r.t / r.dur, 1), e = 1 - Math.pow(1 - k, 2);
+      var nx = r.x + (r.tx - r.x) * e, ny = r.y + (r.ty - r.y) * e;
+      ctx.strokeStyle = '#FFE3A3'; ctx.globalAlpha = .9; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(r.cx == null ? nx : r.cx, r.cy == null ? ny + 8 : r.cy); ctx.lineTo(nx, ny); ctx.stroke();
+      if (k >= 1) { burst(nx, ny, r.c); rockets.splice(i, 1); }
+      else { r.cx = nx; r.cy = ny; }
+    }
+    for (var j = sparks.length - 1; j >= 0; j--) {
+      var p = sparks[j]; p.age += dt;
+      p.vx *= Math.pow(.97, dt); p.vy = p.vy * Math.pow(.97, dt) + .03 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      var f = 1 - p.age / p.life;
+      if (f <= 0) { sparks.splice(j, 1); continue; }
+      ctx.globalAlpha = p.tw ? f * (.5 + .5 * Math.sin(p.age * .9)) : f;
+      ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.s * (.6 + .4 * f), 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', function () {
+    running = !document.hidden;
+    cancelAnimationFrame(raf);
+    if (running) { last = 0; raf = requestAnimationFrame(frame); }
+  });
+  main.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('a, button')) return;
+    var b = main.getBoundingClientRect(); launch(e.clientX - b.left, e.clientY - b.top);
+  });
+  setTimeout(function () { launch(W * .25); launch(W * .55, H * .2); launch(W * .82); }, 200);
+  raf = requestAnimationFrame(frame);
+})();
+</script>
 <footer><div class="wrap">© Cecília táskák · @sewbycecilia</div></footer>
 </body>
 </html>
